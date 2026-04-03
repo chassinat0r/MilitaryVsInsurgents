@@ -9,4 +9,7 @@
 #define COLOUR_RED 0xb924
 #define COLOUR_BLUE 0x3191
 
+#define DEFAULT_PILE_MAX 5
+#define HAND_CAPACITY 4
+
 #endif

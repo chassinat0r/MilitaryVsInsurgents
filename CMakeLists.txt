@@ -8,13 +8,14 @@ include(GenerateG1A)
 include(GenerateG3A)
 include(GenerateHH2Bin)
 include(Fxconv)
-include_directories(include)
 find_package(Gint 2.9 REQUIRED)
 
 set(SOURCES
-  src/main.cpp
-  src/board.cpp
   src/soldier.cpp
+  src/board.cpp
+  src/random.cpp
+  src/deck.cpp
+  src/main.cpp
   # ...
 )
 # Shared assets, fx-9860G-only assets and fx-CG-50-only assets
@@ -35,6 +36,7 @@ fxconv_declare_assets(${ASSETS} ${ASSETS_fx} ${ASSETS_cg} WITH_METADATA)
 add_executable(militaryvsinsurgents ${SOURCES} ${ASSETS} ${ASSETS_${FXSDK_PLATFORM}})
 target_compile_options(militaryvsinsurgents PRIVATE -Wall -Wextra -Os -g -flto -std=c++20)
 target_link_libraries(militaryvsinsurgents Gint::Gint -lstdc++)
+target_include_directories(militaryvsinsurgents PRIVATE include)
 
 if("${FXSDK_PLATFORM_LONG}" STREQUAL fx9860G)
   generate_g1a(TARGET militaryvsinsurgents OUTPUT "MilitaryVsInsurgents.g1a"
